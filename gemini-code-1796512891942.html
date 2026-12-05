@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Всеволод Генель — Техподдержка L1/L2, AI-автоматизация и Remote OS</title>
+  <title>Всеволод Генель — Удалённая установка ОС, поддержка L1/L2 и AI-автоматизация</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -31,12 +31,12 @@
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 28px 16px 48px;
-      line-height: 1.5;
+      padding: 28px 16px 56px;
+      line-height: 1.6;
     }
 
     .container {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
@@ -44,7 +44,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 24px;
+      padding: 26px;
       margin-bottom: 18px;
     }
 
@@ -60,9 +60,9 @@
     }
 
     h1 {
-      font-size: 26px;
+      font-size: 28px;
       line-height: 1.25;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .subtitle {
@@ -121,19 +121,75 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 22px;
+      padding: 24px;
       margin-bottom: 18px;
     }
 
     .card-title {
-      font-size: 18px;
-      margin-bottom: 6px;
+      font-size: 19px;
+      margin-bottom: 10px;
     }
 
     .card-desc {
       color: var(--muted);
       font-size: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .info-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .info-box h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .info-box p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .list li {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .list span {
+      color: var(--muted);
+      font-size: 13px;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .podcast-footer {
+      background: var(--card);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 24px;
+      margin-top: 22px;
     }
 
     .podcast-controls {
@@ -157,30 +213,6 @@
       width: 100%;
       border-radius: 10px;
     }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .info-box {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .info-box h3 {
-      font-size: 14px;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .info-box p {
-      font-size: 13px;
-      color: var(--muted);
-    }
   </style>
 </head>
 <body>
@@ -189,11 +221,11 @@
       <div class="badge">Remote OS • Техподдержка L1/L2 • AI-автоматизация</div>
       <h1>Всеволод Генель</h1>
       <p class="subtitle">
-        Удалённая установка ОС и софта, диагностика ПК и ноутбуков, клиентская поддержка и автоматизация процессов.
+        Удалённая установка и настройка операционных систем и рабочего софта, диагностика и помощь при сбоях ПК, ноутбуков и Mac, клиентская поддержка и практическая автоматизация процессов.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="https://t.me/BVSRemoteOS" target="_blank" rel="noopener noreferrer">
-          Перейти в Telegram (@BVSRemoteOS)
+          Канал и связь в Telegram (@BVSRemoteOS)
         </a>
         <a class="btn btn-secondary" href="https://github.com/seva070795-lgtm/RemoteOS" target="_blank" rel="noopener noreferrer">
           Репозиторий GitHub
@@ -201,10 +233,61 @@
       </div>
     </section>
 
-    <section class="card" id="podcast-section">
-      <h2 class="card-title">Подкаст / Podcast</h2>
+    <section class="card">
+      <h2 class="card-title">Подробное описание проекта и услуг</h2>
       <p class="card-desc">
-        Выберите язык воспроизведения: русский выпуск об опыте поддержки и ИИ-сервисе или английский выпуск об удалённом восстановлении ПК и Mac.
+        Сервис ориентирован на быструю удалённую помощь пользователям и небольшим командам без необходимости везти технику в мастерскую. Подключение выполняется через AnyDesk или RustDesk после согласования задачи.
+      </p>
+      <div class="grid">
+        <div class="info-box">
+          <h3>Удалённая установка ОС и софта</h3>
+          <p>
+            Развёртывание и чистая настройка операционных систем, драйверов, базовых пакетов программ, офисных и рабочих инструментов, устранение ошибок запуска и конфликтов ПО.
+          </p>
+        </div>
+        <div class="info-box">
+          <h3>Восстановление и диагностика</h3>
+          <p>
+            Помощь при зависаниях, проблемах с производительностью, сбоях после обновлений и настройке рабочих окружений на Windows, Linux и macOS.
+          </p>
+        </div>
+        <div class="info-box">
+          <h3>Поддержка L1 / L2 и запуск проектов</h3>
+          <p>
+            Более 10 лет опыта в клиентской поддержке, контакт-центрах, сопровождении пользователей, настройке рабочих мест и координации запуска клиентских задач.
+          </p>
+        </div>
+        <div class="info-box">
+          <h3>Автоматизация и AI-инструменты</h3>
+          <p>
+            Скрипты на Python для обработки данных и рутинных операций, Telegram-боты и Mini Apps, работа с языковыми моделями и генеративными инструментами.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Как проходит работа</h2>
+      <ul class="list">
+        <li>
+          1. Описание задачи и проверка возможности удалённого подключения
+          <span>Уточняем симптомы, версию системы, установленный софт и подходящий инструмент удалённого доступа.</span>
+        </li>
+        <li>
+          2. Настройка и проверка работы
+          <span>Выполняем установку, настройку или диагностику, проверяем стабильность и корректность работы программ.</span>
+        </li>
+        <li>
+          3. Итоговые рекомендации и сопровождение
+          <span>Подсказываем, как избежать повторных сбоев, обновлений с конфликтами и потери настроек.</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="podcast-footer" id="podcast-footer">
+      <h2 class="card-title">Прослушать подкаст</h2>
+      <p class="card-desc">
+        Выберите язык выпуска внизу страницы: на русском языке — об опыте поддержки и развитии ИИ-сервиса, на английском — об удалённом восстановлении ПК и Mac.
       </p>
 
       <div class="podcast-controls">
@@ -220,29 +303,11 @@
       </div>
 
       <div class="podcast-status" id="podcastStatus">
-        Готово к воспроизведению — выберите русский или английский выпуск
+        Выберите выпуск на русском или английском языке для запуска воспроизведения
       </div>
 
       <audio id="podcastAudio" controls preload="metadata"></audio>
-    </section>
-
-    <section class="card">
-      <h2 class="card-title">Основные направления</h2>
-      <div class="grid">
-        <div class="info-box">
-          <h3>Remote OS &amp; Софт</h3>
-          <p>Удалённая настройка систем, драйверов и рабочих программ через AnyDesk и RustDesk.</p>
-        </div>
-        <div class="info-box">
-          <h3>Поддержка L1 / L2</h3>
-          <p>Разбор инцидентов, первичная настройка пользователей, сопровождение и коммуникации.</p>
-        </div>
-        <div class="info-box">
-          <h3>Скрипты и боты</h3>
-          <p>Автоматизация на Python, Telegram-боты и веб-интерфейсы.</p>
-        </div>
-      </div>
-    </section>
+    </footer>
   </main>
 
   <script>
@@ -259,79 +324,4 @@
       };
 
       const audio = document.getElementById("podcastAudio");
-      const statusEl = document.getElementById("podcastStatus");
-      const playRuBtn = document.getElementById("playRuBtn");
-      const playEnBtn = document.getElementById("playEnBtn");
-      const stopBtn = document.getElementById("stopPodcastBtn");
-
-      let currentLang = null;
-
-      function setActiveButton(lang) {
-        playRuBtn.classList.toggle("active", lang === "ru");
-        playEnBtn.classList.toggle("active", lang === "en");
-      }
-
-      async function selectAndPlay(lang) {
-        const track = tracks[lang];
-        if (!track) return;
-
-        setActiveButton(lang);
-
-        if (currentLang === lang && !audio.paused) {
-          audio.pause();
-          statusEl.textContent = "Пауза — " + track.label;
-          return;
-        }
-
-        if (audio.src !== track.url) {
-          audio.src = track.url;
-          audio.load();
-        }
-
-        currentLang = lang;
-        statusEl.textContent = "Загрузка аудио... " + track.label;
-
-        try {
-          await audio.play();
-          statusEl.textContent = "Воспроизводится: " + track.label;
-        } catch (err) {
-          statusEl.textContent = "Нажмите Play на плеере для запуска — " + track.label;
-        }
-      }
-
-      playRuBtn.addEventListener("click", () => selectAndPlay("ru"));
-      playEnBtn.addEventListener("click", () => selectAndPlay("en"));
-
-      stopBtn.addEventListener("click", () => {
-        audio.pause();
-        audio.currentTime = 0;
-        currentLang = null;
-        setActiveButton(null);
-        statusEl.textContent = "Воспроизведение остановлено";
-      });
-
-      audio.addEventListener("play", () => {
-        if (currentLang && tracks[currentLang]) {
-          statusEl.textContent = "Воспроизводится: " + tracks[currentLang].label;
-        }
-      });
-
-      audio.addEventListener("pause", () => {
-        if (currentLang && tracks[currentLang] && audio.currentTime > 0 && !audio.ended) {
-          statusEl.textContent = "Пауза — " + tracks[currentLang].label;
-        }
-      });
-
-      audio.addEventListener("error", () => {
-        statusEl.textContent =
-          "Не удалось воспроизвести .m4a по ссылке. Проверьте доступность файла в ветке main или откройте через GitHub Pages.";
-      });
-
-      if (window.Telegram && window.Telegram.WebApp) {
-        window.Telegram.WebApp.ready();
-        window.Telegram.WebApp.expand();
-      }
-    })();
-  </script>
-</body>
-</html>
+      const statusEl = document.getElementById("podcastStatus

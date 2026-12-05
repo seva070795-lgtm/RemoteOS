@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Всеволод Генель — Техподдержка L1/L2, AI-автоматизация и Remote OS</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111b2e;
+      --card-soft: #0d1526;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22d3ee;
+      --accent-hover: #0284c7;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.1), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .role {
+      color: var(--accent-2);
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 20px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.2s ease, transform 0.15s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #062538;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    h2 {
+      font-size: 17px;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .metric {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .metric-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .metric-lbl {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .box h3 {
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .box p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 12.5px;
+      color: var(--text);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 10px;
+    }
+
+    .exp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exp-item {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+
+    .exp-company {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .exp-role {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .exp-period {
+      color: var(--accent);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .footer-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .metrics,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .exp-item {
+        flex-direction: column;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Главный блок -->
+    <section class="card">
+      <span class="badge">Bangkok • Удалённо по всему миру • ИП Борисенко Всеволод Сергеевич</span>
+      <h1>Всеволод Генель</h1>
+      <div class="role">Специалист клиентской и технической поддержки (L1/L2) · FinTech · AI-автоматизация · Remote OS</div>
+      <p class="lead">
+        Более 10 лет опыта в клиентском сервисе, технической поддержке, обменных операциях (RUB ↔ THB ↔ USDT)
+        и автоматизации с помощью ИИ. Удалённая настройка ОС и софта, разбор сложных кейсов и прямая работа без посредников.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://t.me/cutie070795" target="_blank" rel="noopener">
+          Написать в Telegram (@cutie070795)
+        </a>
+        <a class="btn btn-secondary" href="https://t.me/BVSRemoteOS" target="_blank" rel="noopener">
+          Сервис Remote OS (@BVSRemoteOS)
+        </a>
+        <a class="btn btn-secondary" href="tel:+660629234396">
+          +66 062 923 4396
+        </a>
+      </div>
+    </section>
+
+    <!-- Ключевые показатели -->
+    <section class="card">
+      <h2>Ключевые показатели и опыт</h2>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val">10+ лет</div>
+          <div class="metric-lbl">Опыт в поддержке, сервисе, продажах и запусках</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">&gt; 95%</div>
+          <div class="metric-lbl">Удержание клиентов (Retention) и высокий CSAT</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">110–130%</div>
+          <div class="metric-lbl">Выполнение планов продаж и кросс-продаж</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Направления работы -->
+    <section class="card">
+      <h2>Направления</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Remote OS и настройка ПК</h3>
+          <p>
+            Установка и настройка ОС (Windows, Linux, включая нестандартные кейсы), софт, AnyDesk / RustDesk.
+            Если ПК не запускается — пошаговое сопровождение по видеосвязи на смартфоне. Локальный запуск моделей вроде DeepSeek.
+          </p>
+        </div>
+        <div class="box">
+          <h3>Поддержка L1/L2 и эскалации</h3>
+          <p>
+            Разбор сложных и нестандартных обращений сверх скриптов, соблюдение SLA, работа с В2В и частными клиентами,
+            маршрутизация инцидентов и координация с командами.
+          </p>
+        </div>
+        <div class="box">
+          <h3>AI-автоматизация и инструменты</h3>
+          <p>
+            Продвинутая работа с ChatGPT, Gemini, Grok: классификация и суммаризация тикетов, подсказки и автоответы,
+            промпт-инжиниринг, скрипты на Python, Telegram-боты, подготовка текстов и документов.
+          </p>
+        </div>
+        <div class="box">
+          <h3>FinTech и обмен RUB / THB / USDT</h3>
+          <p>
+            Сопровождение обменных операций (RUB ↔ THB ↔ USDT), расчёт курсов и условий, проверка реквизитов и
+            контроль безопасности транзакций, клиентский сервис в финансовых продуктах.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Стек и платформы -->
+    <section class="card">
+      <h2>Инструменты, CRM и языки</h2>
+      <div class="tags">
+        <span class="tag">AmoCRM · Bitrix24 · Okdesk · Zendesk · Jira · 1C</span>
+        <span class="tag">Mango Office · Zadarma · Sipuni · Asterisk</span>
+        <span class="tag">ChatGPT · Gemini · Grok · DeepSeek</span>
+        <span class="tag">Python · Telegram-боты</span>
+        <span class="tag">AnyDesk · RustDesk · Windows · macOS · Linux</span>
+        <span class="tag">MS Excel · Google Таблицы · MS Word</span>
+        <span class="tag">Русский (родной) · English B2</span>
+      </div>
+    </section>
+
+    <!-- Краткая хронология -->
+    <section class="card">
+      <h2>Опыт работы</h2>
+      <ul class="exp-list">
+        <li class="exp-item">
+          <div>
+            <div class="exp-company">Яндекс Финтех + Обменник (RUB / THB / USDT)</div>
+            <div class="exp-role">Оператор поддержки · Оператор / специалист по обмену валют и криптовалют</div>
+          </div>
+          <div class="exp-period">дек 2025 – май 2026</div>
+        </li>
+        <li class="exp-item">
+          <div>
+            <div class="exp-company">Авито</div>
+            <div class="exp-role">Специалист по обработке обращений и техподдержке</div>
+          </div>
+          <div class="exp-period">ноя 2024 – ноя 2025</div>
+        </li>
+        <li class="exp-item">
+          <div>
+            <div class="exp-company">Insoft</div>
+            <div class="exp-role">Супервайзер по первичной настройке и сопровождению</div>
+          </div>
+          <div class="exp-period">фев 2024 – ноя 2024</div>
+        </li>
+        <li class="exp-item">
+          <div>
+            <div class="exp-company">Ростелеком</div>
+            <div class="exp-role">Специалист техподдержки (L1/L2) и координатор проектных запусков</div>
+          </div>
+          <div class="exp-period">фев 2021 – янв 2024</div>
+        </li>
+        <li class="exp-item">
+          <div>
+            <div class="exp-company">Beeline</div>
+            <div class="exp-role">Старший специалист по работе с клиентами / Отдел сохранения</div>
+          </div>
+          <div class="exp-period">июл 2018 – фев 2021</div>
+        </li>
+        <li class="exp-item">
+          <div>
+            <div class="exp-company">МТС</div>
+            <div class="exp-role">Специалист по продажам и клиентскому сервису</div>
+          </div>
+          <div class="exp-period">янв 2015 – июн 2018</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="card footer-meta">
+      <div><strong>Официально:</strong> ИП Борисенко Всеволод Сергеевич. Прямая работа без посредников.</div>
+      <div><strong>Формат и график:</strong> Локация — Bangkok, удалённая работа (в т.ч. 5/2, 12:00–21:00 по местному времени). Образование: Технический лицей (2014).</div>
+    </footer>
+  </div>
+</body>
+</html>

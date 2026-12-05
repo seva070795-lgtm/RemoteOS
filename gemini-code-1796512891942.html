@@ -324,4 +324,79 @@
       };
 
       const audio = document.getElementById("podcastAudio");
-      const statusEl = document.getElementById("podcastStatus
+      const statusEl = document.getElementById("podcastStatus");
+      const playRuBtn = document.getElementById("playRuBtn");
+      const playEnBtn = document.getElementById("playEnBtn");
+      const stopBtn = document.getElementById("stopPodcastBtn");
+
+      let currentLang = null;
+
+      function setActiveButton(lang) {
+        playRuBtn.classList.toggle("active", lang === "ru");
+        playEnBtn.classList.toggle("active", lang === "en");
+      }
+
+      async function selectAndPlay(lang) {
+        const track = tracks[lang];
+        if (!track) return;
+
+        setActiveButton(lang);
+
+        if (currentLang === lang && !audio.paused) {
+          audio.pause();
+          statusEl.textContent = "Пауза — " + track.label;
+          return;
+        }
+
+        if (audio.src !== track.url) {
+          audio.src = track.url;
+          audio.load();
+        }
+
+        currentLang = lang;
+        statusEl.textContent = "Загрузка аудио... " + track.label;
+
+        try {
+          await audio.play();
+          statusEl.textContent = "Воспроизводится: " + track.label;
+        } catch (err) {
+          statusEl.textContent = "Нажмите Play на плеере для запуска — " + track.label;
+        }
+      }
+
+      playRuBtn.addEventListener("click", () => selectAndPlay("ru"));
+      playEnBtn.addEventListener("click", () => selectAndPlay("en"));
+
+      stopBtn.addEventListener("click", () => {
+        audio.pause();
+        audio.currentTime = 0;
+        currentLang = null;
+        setActiveButton(null);
+        statusEl.textContent = "Воспроизведение остановлено";
+      });
+
+      audio.addEventListener("play", () => {
+        if (currentLang && tracks[currentLang]) {
+          statusEl.textContent = "Воспроизводится: " + tracks[currentLang].label;
+        }
+      });
+
+      audio.addEventListener("pause", () => {
+        if (currentLang && tracks[currentLang] && audio.currentTime > 0 && !audio.ended) {
+          statusEl.textContent = "Пауза — " + tracks[currentLang].label;
+        }
+      });
+
+      audio.addEventListener("error", () => {
+        statusEl.textContent =
+          "Не удалось воспроизвести .m4a по ссылке. Проверьте доступность файла в ветке main или откройте через GitHub Pages.";
+      });
+
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+      }
+    })();
+  </script>
+</body>
+</html>

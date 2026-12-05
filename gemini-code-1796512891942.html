@@ -36,51 +36,39 @@
     }
 
     .container {
-      width: 100%;
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
     }
 
-    .card {
+    .hero {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 18px;
       padding: 24px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      margin-bottom: 18px;
     }
 
     .badge {
       display: inline-block;
       font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: 28px;
-      line-height: 1.2;
-      margin-bottom: 8px;
-    }
-
-    .role {
       color: var(--accent-2);
-      font-size: 15px;
-      font-weight: 600;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
       margin-bottom: 12px;
     }
 
-    .lead {
+    h1 {
+      font-size: 26px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
       color: var(--muted);
-      font-size: 14.5px;
-      margin-bottom: 20px;
+      font-size: 15px;
+      margin-bottom: 18px;
     }
 
     .actions {
@@ -93,310 +81,257 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      text-decoration: none;
-      padding: 11px 16px;
-      border-radius: 12px;
-      font-weight: 600;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
       font-size: 14px;
-      transition: background 0.2s ease, transform 0.15s ease;
+      font-weight: 600;
+      text-decoration: none;
       cursor: pointer;
-      border: 1px solid transparent;
+      border: 1px solid var(--border);
+      transition: 0.15s ease;
     }
 
     .btn-primary {
       background: var(--accent);
-      color: #062538;
+      color: #061220;
+      border-color: transparent;
     }
 
     .btn-primary:hover {
-      background: var(--accent-hover);
-      color: #ffffff;
+      background: var(--accent-2);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--card-soft);
       color: var(--text);
-      border-color: var(--border);
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--accent);
     }
 
-    h2 {
-      font-size: 17px;
-      margin-bottom: 14px;
-      letter-spacing: 0.01em;
+    .btn.active {
+      outline: 2px solid var(--accent-2);
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
     }
 
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .metric {
-      background: var(--card-soft);
+    .card {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
     }
 
-    .metric-val {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 4px;
+    .card-title {
+      font-size: 18px;
+      margin-bottom: 6px;
     }
 
-    .metric-lbl {
-      font-size: 12.5px;
+    .card-desc {
       color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .box {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .box h3 {
-      font-size: 14.5px;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .box p {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    .tags {
+    .podcast-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .tag {
-      font-size: 12.5px;
-      color: var(--text);
+    .podcast-status {
+      font-size: 13px;
+      color: var(--accent-2);
       background: var(--card-soft);
       border: 1px solid var(--border);
-      padding: 6px 11px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    audio {
+      width: 100%;
       border-radius: 10px;
     }
 
-    .exp-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
     }
 
-    .exp-item {
+    .info-box {
       background: var(--card-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13.5px;
+      padding: 14px;
     }
 
-    .exp-company {
-      font-weight: 600;
+    .info-box h3 {
+      font-size: 14px;
+      margin-bottom: 6px;
       color: var(--text);
     }
 
-    .exp-role {
+    .info-box p {
+      font-size: 13px;
       color: var(--muted);
-      font-size: 12.5px;
-    }
-
-    .exp-period {
-      color: var(--accent);
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
-    .footer-meta {
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    @media (max-width: 600px) {
-      .metrics,
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-
-      .exp-item {
-        flex-direction: column;
-      }
-
-      h1 {
-        font-size: 24px;
-      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Главный блок -->
-    <section class="card">
-      <span class="badge">Bangkok • Удалённо по всему миру • ИП Борисенко Всеволод Сергеевич</span>
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Remote OS • Техподдержка L1/L2 • AI-автоматизация</div>
       <h1>Всеволод Генель</h1>
-      <div class="role">Специалист клиентской и технической поддержки (L1/L2) · FinTech · AI-автоматизация · Remote OS</div>
-      <p class="lead">
-        Более 10 лет опыта в клиентском сервисе, технической поддержке, обменных операциях (RUB ↔ THB ↔ USDT)
-        и автоматизации с помощью ИИ. Удалённая настройка ОС и софта, разбор сложных кейсов и прямая работа без посредников.
+      <p class="subtitle">
+        Удалённая установка ОС и софта, диагностика ПК и ноутбуков, клиентская поддержка и автоматизация процессов.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href="https://t.me/cutie070795" target="_blank" rel="noopener">
-          Написать в Telegram (@cutie070795)
+        <a class="btn btn-primary" href="https://t.me/BVSRemoteOS" target="_blank" rel="noopener noreferrer">
+          Перейти в Telegram (@BVSRemoteOS)
         </a>
-        <a class="btn btn-secondary" href="https://t.me/BVSRemoteOS" target="_blank" rel="noopener">
-          Сервис Remote OS (@BVSRemoteOS)
-        </a>
-        <a class="btn btn-secondary" href="tel:+660629234396">
-          +66 062 923 4396
+        <a class="btn btn-secondary" href="https://github.com/seva070795-lgtm/RemoteOS" target="_blank" rel="noopener noreferrer">
+          Репозиторий GitHub
         </a>
       </div>
     </section>
 
-    <!-- Ключевые показатели -->
+    <section class="card" id="podcast-section">
+      <h2 class="card-title">Подкаст / Podcast</h2>
+      <p class="card-desc">
+        Выберите язык воспроизведения: русский выпуск об опыте поддержки и ИИ-сервисе или английский выпуск об удалённом восстановлении ПК и Mac.
+      </p>
+
+      <div class="podcast-controls">
+        <button type="button" class="btn btn-primary" id="playRuBtn">
+          ▶ Слушать на русском
+        </button>
+        <button type="button" class="btn btn-secondary" id="playEnBtn">
+          ▶ Listen in English
+        </button>
+        <button type="button" class="btn btn-secondary" id="stopPodcastBtn">
+          ■ Стоп
+        </button>
+      </div>
+
+      <div class="podcast-status" id="podcastStatus">
+        Готово к воспроизведению — выберите русский или английский выпуск
+      </div>
+
+      <audio id="podcastAudio" controls preload="metadata"></audio>
+    </section>
+
     <section class="card">
-      <h2>Ключевые показатели и опыт</h2>
-      <div class="metrics">
-        <div class="metric">
-          <div class="metric-val">10+ лет</div>
-          <div class="metric-lbl">Опыт в поддержке, сервисе, продажах и запусках</div>
+      <h2 class="card-title">Основные направления</h2>
+      <div class="grid">
+        <div class="info-box">
+          <h3>Remote OS &amp; Софт</h3>
+          <p>Удалённая настройка систем, драйверов и рабочих программ через AnyDesk и RustDesk.</p>
         </div>
-        <div class="metric">
-          <div class="metric-val">&gt; 95%</div>
-          <div class="metric-lbl">Удержание клиентов (Retention) и высокий CSAT</div>
+        <div class="info-box">
+          <h3>Поддержка L1 / L2</h3>
+          <p>Разбор инцидентов, первичная настройка пользователей, сопровождение и коммуникации.</p>
         </div>
-        <div class="metric">
-          <div class="metric-val">110–130%</div>
-          <div class="metric-lbl">Выполнение планов продаж и кросс-продаж</div>
+        <div class="info-box">
+          <h3>Скрипты и боты</h3>
+          <p>Автоматизация на Python, Telegram-боты и веб-интерфейсы.</p>
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- Направления работы -->
-    <section class="card">
-      <h2>Направления</h2>
-      <div class="grid-2">
-        <div class="box">
-          <h3>Remote OS и настройка ПК</h3>
-          <p>
-            Установка и настройка ОС (Windows, Linux, включая нестандартные кейсы), софт, AnyDesk / RustDesk.
-            Если ПК не запускается — пошаговое сопровождение по видеосвязи на смартфоне. Локальный запуск моделей вроде DeepSeek.
-          </p>
-        </div>
-        <div class="box">
-          <h3>Поддержка L1/L2 и эскалации</h3>
-          <p>
-            Разбор сложных и нестандартных обращений сверх скриптов, соблюдение SLA, работа с В2В и частными клиентами,
-            маршрутизация инцидентов и координация с командами.
-          </p>
-        </div>
-        <div class="box">
-          <h3>AI-автоматизация и инструменты</h3>
-          <p>
-            Продвинутая работа с ChatGPT, Gemini, Grok: классификация и суммаризация тикетов, подсказки и автоответы,
-            промпт-инжиниринг, скрипты на Python, Telegram-боты, подготовка текстов и документов.
-          </p>
-        </div>
-        <div class="box">
-          <h3>FinTech и обмен RUB / THB / USDT</h3>
-          <p>
-            Сопровождение обменных операций (RUB ↔ THB ↔ USDT), расчёт курсов и условий, проверка реквизитов и
-            контроль безопасности транзакций, клиентский сервис в финансовых продуктах.
-          </p>
-        </div>
-      </div>
-    </section>
+  <script>
+    (() => {
+      const tracks = {
+        ru: {
+          label: "Русский выпуск: «От финтех-поддержки до ИИ-сервиса в Бангкоке»",
+          url: "https://raw.githubusercontent.com/seva070795-lgtm/RemoteOS/main/%D0%9E%D1%82_%D1%84%D0%B8%D0%BD%D1%82%D0%B5%D1%85-%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D0%B8_%D0%B4%D0%BE_%D0%98%D0%98-%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%B0_%D0%B2_%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D0%B5.m4a"
+        },
+        en: {
+          label: "English episode: “Fixing Dead PCs and Macs Remotely”",
+          url: "https://raw.githubusercontent.com/seva070795-lgtm/RemoteOS/main/Fixing_Dead_PCs_and_Macs_Remotely.m4a"
+        }
+      };
 
-    <!-- Стек и платформы -->
-    <section class="card">
-      <h2>Инструменты, CRM и языки</h2>
-      <div class="tags">
-        <span class="tag">AmoCRM · Bitrix24 · Okdesk · Zendesk · Jira · 1C</span>
-        <span class="tag">Mango Office · Zadarma · Sipuni · Asterisk</span>
-        <span class="tag">ChatGPT · Gemini · Grok · DeepSeek</span>
-        <span class="tag">Python · Telegram-боты</span>
-        <span class="tag">AnyDesk · RustDesk · Windows · macOS · Linux</span>
-        <span class="tag">MS Excel · Google Таблицы · MS Word</span>
-        <span class="tag">Русский (родной) · English B2</span>
-      </div>
-    </section>
+      const audio = document.getElementById("podcastAudio");
+      const statusEl = document.getElementById("podcastStatus");
+      const playRuBtn = document.getElementById("playRuBtn");
+      const playEnBtn = document.getElementById("playEnBtn");
+      const stopBtn = document.getElementById("stopPodcastBtn");
 
-    <!-- Краткая хронология -->
-    <section class="card">
-      <h2>Опыт работы</h2>
-      <ul class="exp-list">
-        <li class="exp-item">
-          <div>
-            <div class="exp-company">Яндекс Финтех + Обменник (RUB / THB / USDT)</div>
-            <div class="exp-role">Оператор поддержки · Оператор / специалист по обмену валют и криптовалют</div>
-          </div>
-          <div class="exp-period">дек 2025 – май 2026</div>
-        </li>
-        <li class="exp-item">
-          <div>
-            <div class="exp-company">Авито</div>
-            <div class="exp-role">Специалист по обработке обращений и техподдержке</div>
-          </div>
-          <div class="exp-period">ноя 2024 – ноя 2025</div>
-        </li>
-        <li class="exp-item">
-          <div>
-            <div class="exp-company">Insoft</div>
-            <div class="exp-role">Супервайзер по первичной настройке и сопровождению</div>
-          </div>
-          <div class="exp-period">фев 2024 – ноя 2024</div>
-        </li>
-        <li class="exp-item">
-          <div>
-            <div class="exp-company">Ростелеком</div>
-            <div class="exp-role">Специалист техподдержки (L1/L2) и координатор проектных запусков</div>
-          </div>
-          <div class="exp-period">фев 2021 – янв 2024</div>
-        </li>
-        <li class="exp-item">
-          <div>
-            <div class="exp-company">Beeline</div>
-            <div class="exp-role">Старший специалист по работе с клиентами / Отдел сохранения</div>
-          </div>
-          <div class="exp-period">июл 2018 – фев 2021</div>
-        </li>
-        <li class="exp-item">
-          <div>
-            <div class="exp-company">МТС</div>
-            <div class="exp-role">Специалист по продажам и клиентскому сервису</div>
-          </div>
-          <div class="exp-period">янв 2015 – июн 2018</div>
-        </li>
-      </ul>
-    </section>
+      let currentLang = null;
 
-    <!-- Подвал -->
-    <footer class="card footer-meta">
-      <div><strong>Официально:</strong> ИП Борисенко Всеволод Сергеевич. Прямая работа без посредников.</div>
-      <div><strong>Формат и график:</strong> Локация — Bangkok, удалённая работа (в т.ч. 5/2, 12:00–21:00 по местному времени). Образование: Технический лицей (2014).</div>
-    </footer>
-  </div>
+      function setActiveButton(lang) {
+        playRuBtn.classList.toggle("active", lang === "ru");
+        playEnBtn.classList.toggle("active", lang === "en");
+      }
+
+      async function selectAndPlay(lang) {
+        const track = tracks[lang];
+        if (!track) return;
+
+        setActiveButton(lang);
+
+        if (currentLang === lang && !audio.paused) {
+          audio.pause();
+          statusEl.textContent = "Пауза — " + track.label;
+          return;
+        }
+
+        if (audio.src !== track.url) {
+          audio.src = track.url;
+          audio.load();
+        }
+
+        currentLang = lang;
+        statusEl.textContent = "Загрузка аудио... " + track.label;
+
+        try {
+          await audio.play();
+          statusEl.textContent = "Воспроизводится: " + track.label;
+        } catch (err) {
+          statusEl.textContent = "Нажмите Play на плеере для запуска — " + track.label;
+        }
+      }
+
+      playRuBtn.addEventListener("click", () => selectAndPlay("ru"));
+      playEnBtn.addEventListener("click", () => selectAndPlay("en"));
+
+      stopBtn.addEventListener("click", () => {
+        audio.pause();
+        audio.currentTime = 0;
+        currentLang = null;
+        setActiveButton(null);
+        statusEl.textContent = "Воспроизведение остановлено";
+      });
+
+      audio.addEventListener("play", () => {
+        if (currentLang && tracks[currentLang]) {
+          statusEl.textContent = "Воспроизводится: " + tracks[currentLang].label;
+        }
+      });
+
+      audio.addEventListener("pause", () => {
+        if (currentLang && tracks[currentLang] && audio.currentTime > 0 && !audio.ended) {
+          statusEl.textContent = "Пауза — " + tracks[currentLang].label;
+        }
+      });
+
+      audio.addEventListener("error", () => {
+        statusEl.textContent =
+          "Не удалось воспроизвести .m4a по ссылке. Проверьте доступность файла в ветке main или откройте через GitHub Pages.";
+      });
+
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+      }
+    })();
+  </script>
 </body>
 </html>

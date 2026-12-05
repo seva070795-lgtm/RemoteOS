@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Remote OS — Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-active: #172554;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px 14px 110px;
+      line-height: 1.45;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 { font-size: 20px; margin-bottom: 6px; }
+    .subtitle { font-size: 13px; color: var(--muted); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: #06202a;
+      border-color: var(--accent);
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .service-card.selected {
+      background: var(--card-active);
+      border-color: var(--accent);
+    }
+
+    .service-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .service-desc { font-size: 12.5px; color: var(--muted); }
+    .service-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-2);
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .info-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .info-box strong { color: var(--text); }
+    .info-box a { color: var(--accent); text-decoration: none; }
+
+    .footer-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .total-label { font-size: 11.5px; color: var(--muted); }
+    .total-val { font-size: 16px; font-weight: 800; color: var(--text); }
+
+    .btn-order {
+      background: var(--accent);
+      color: #051923;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-order:disabled { opacity: 0.45; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="badge">УДАЛЁННАЯ ПОМОЩЬ • ANYDESK / RUSTDESK / ВИДЕО</span>
+    <h1>Remote OS</h1>
+    <p class="subtitle">Установка, обновление и настройка ОС, софта и аккаунтов. Лично, без посредников.</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-cat="all">Все услуги</button>
+    <button class="tab" data-cat="os">ОС и Mac</button>
+    <button class="tab" data-cat="soft">Софт и ИИ</button>
+    <button class="tab" data-cat="mobile">iOS / Android</button>
+    <button class="tab" data-cat="fin">Аккаунты и оплата</button>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="info-box">
+    <p><strong>ИП Борисенко Всеволод Сергеевич</strong></p>
+    <p>ИНН: <code>645294446445</code> | ОГРНИП: <code>326645700028008</code></p>
+    <p style="margin-top:6px;">
+      Контакт: <a href="https://t.me/CUTIE070795">@CUTIE070795</a> •
+      <a href="https://www.avito.ru/moskva/predlozheniya_uslug/obnovlenie_po_remont_pk_udalenno_win_macos_ios_4242856422">Отзывы на Авито</a>
+    </p>
+  </div>
+
+  <div class="footer-bar">
+    <div>
+      <div class="total-label" id="count-label">Выбрано: 0 услуг</div>
+      <div class="total-val" id="sum-label">от 0 руб.</div>
+    </div>
+    <button class="btn-order" id="order-btn" disabled>Оформить заявку</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const SERVICES = [
+      { id: "os", cat: "os", title: "Установка, обновление и настройка ОС", desc: "Windows 10/11 (вкл. обход TPM 2.0 / Parallels Desktop), macOS, iOS, Android", price: 1500 },
+      { id: "mac_new", cat: "os", title: "Установка новой macOS на старый Mac", desc: "Для моделей MacBook и iMac, где штатное обновление недоступно", price: 2500 },
+      { id: "mac_fix", cat: "os", title: "Восстановление MacBook при сбоях запуска", desc: "Помощь при ошибках загрузки и перезагрузках (в т.ч. по видеосвязи)", price: 2500 },
+      { id: "drv", cat: "os", title: "Откат драйверов и установка старого софта", desc: "Работа со старыми программами и несоответствующими библиотеками", price: 850 },
+      { id: "soft_lic", cat: "soft", title: "Установка Photoshop и другого ПО (постоянная лицензия)", desc: "Без ежемесячных подписок для Windows и macOS", price: 550 },
+      { id: "deepseek", cat: "soft", title: "Локальная установка DeepSeek", desc: "Подбор и запуск модели под вашу RAM/VRAM (Mac, Windows, Linux)", price: 10000 },
+      { id: "ios_app", cat: "mobile", title: "Установка приложений на iPhone", desc: "В том числе удалённых из App Store, с настройкой iOS", price: 200 },
+      { id: "bybit", cat: "fin", title: "Bybit Card и оплата с крипты", desc: "Сценарии в Таиланде — официально, без P2P и посредников", price: 750 },
+      { id: "gosuslugi", cat: "fin", title: "Открытие счёта в РФ и Госуслуги", desc: "Дистанционное сопровождение через официальные сервисы", price: 1500 }
+    ];
+
+    let activeCat = "all";
+    const selected = new Set();
+
+    const listEl = document.getElementById("list");
+    const countEl = document.getElementById("count-label");
+    const sumEl = document.getElementById("sum-label");
+    const orderBtn = document.getElementById("order-btn");
+
+    function render() {
+      const filtered = activeCat === "all"
+        ? SERVICES
+        : SERVICES.filter(s => s.cat === activeCat);
+
+      listEl.innerHTML = filtered.map(s => {
+        const isSel = selected.has(s.id);
+        return `
+          <div class="service-card ${isSel ? "selected" : ""}" onclick="toggle('${s.id}')">
+            <div>
+              <div class="service-title">${isSel ? "✓ " : ""}${s.title}</div>
+              <div class="service-desc">${s.desc}</div>
+            </div>
+            <div class="service-price">от ${s.price.toLocaleString("ru-RU")} ₽</div>
+          </div>
+        `;
+      }).join("");
+
+      const chosen = SERVICES.filter(s => selected.has(s.id));
+      const total = chosen.reduce((acc, item) => acc + item.price, 0);
+
+      countEl.textContent = `Выбрано: ${chosen.length} ${chosen.length === 1 ? "услуга" : chosen.length >= 2 && chosen.length <= 4 ? "услуги" : "услуг"}`;
+      sumEl.textContent = `от ${total.toLocaleString("ru-RU")} руб.`;
+      orderBtn.disabled = chosen.length === 0;
+    }
+
+    window.toggle = function(id) {
+      if (selected.has(id)) selected.delete(id);
+      else selected.add(id);
+      render();
+    };
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeCat = tab.dataset.cat;
+        render();
+      });
+    });
+
+    orderBtn.addEventListener("click", () => {
+      const chosen = SERVICES.filter(s => selected.has(s.id));
+      const total = chosen.reduce((acc, item) => acc + item.price, 0);
+      const lines = chosen.map(i => `• ${i.title} (от ${i.price} руб.)`).join("\n");
+      const msg = `Здравствуйте! Хочу записаться в Remote OS:\n\n${lines}\n\nОриентировочно: от ${total} руб.\nУстройство и способ связи (AnyDesk / RustDesk / видео): `;
+
+      const url = `https://t.me/CUTIE070795?text=${encodeURIComponent(msg)}`;
+      if (tg?.openTelegramLink) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
